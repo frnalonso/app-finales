@@ -47,9 +47,10 @@ button:disabled {
 }
 
 .app {
+  width: 100%;
   max-width: 480px;
   margin: 0 auto;
-  padding: 28px 18px 40px;
+  padding: 18px;
 }
 
 .finals-page {
@@ -306,4 +307,431 @@ h3 {
   color: #b42318;
   font-size: 14px;
   margin-bottom: 10px;
+}
+
+/* Navegación desde las tarjetas */
+
+.final-card {
+  position: relative;
+  transition: box-shadow 0.2s;
+}
+
+.final-card:hover {
+  box-shadow: 0 4px 14px rgb(25 33 63 / 10%);
+}
+
+.card-link {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border-radius: inherit;
+}
+
+.card-link:focus-visible {
+  outline: 2px solid var(--primary);
+}
+
+/* Pantalla preparar */
+
+.prepare-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.prepare-page h1 {
+  overflow-wrap: anywhere;
+}
+
+.back-button {
+  align-self: flex-start;
+  background: transparent;
+  color: var(--primary);
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Unidades */
+
+.unit-card {
+  background: var(--white);
+  border-radius: 16px;
+  border-top: 3px solid transparent;
+  padding: 14px;
+}
+
+.unit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.unit-header strong {
+  overflow-wrap: anywhere;
+}
+
+.unit-header span {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.unit-header::-webkit-details-marker {
+  display: none;
+}
+
+.unit-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.unit-counter {
+  font-size: 12px;
+  color: var(--navy);
+}
+
+/* Temas y actividades */
+
+.items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.items-list h4 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.item-row span {
+  overflow-wrap: anywhere;
+}
+
+.item-row input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--primary);
+}
+
+.item-row input:checked + span {
+  color: #667085;
+}
+
+/* Cerrar unidad */
+
+.close-button {
+  width: 100%;
+  padding: 13px;
+  background: var(--primary);
+  color: white;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.close-button:disabled {
+  background: var(--progress);
+  color: var(--navy);
+  opacity: 1;
+}
+
+.add-item {
+  background: transparent;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 6px;
+}
+
+/* Formulario de ítems */
+
+.item-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item-form input,
+.item-form select {
+  padding: 12px;
+  border: 1px solid var(--progress);
+  border-radius: 10px;
+  background: var(--background);
+  color: var(--navy);
+  font-size: 16px;
+  min-width: 0;
+  width: 100%;
+}
+
+.item-form input:focus,
+.item-form select:focus {
+  outline: 2px solid var(--primary);
+}
+
+/* Encabezado de materia */
+
+.subject-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.subject-heading h1 {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Botón editar */
+
+.edit-button {
+  background: var(--white);
+  color: var(--primary);
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.edit-button:hover {
+  background: var(--progress);
+}
+
+/* Botón aprobar */
+
+.approve-button {
+  width: 100%;
+  padding: 15px;
+  background: var(--white);
+  color: var(--green);
+  border: 2px solid var(--green);
+  border-radius: 15px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.approve-button:hover {
+  background: var(--green);
+  color: white;
+}
+
+/* Botón eliminar */
+
+.danger-button {
+  width: 100%;
+  padding: 14px;
+  background: #fff0ee;
+  color: #b42318;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.danger-button:hover {
+  background: #ffd9d5;
+}
+
+/* Fila de ítems con botón editar */
+
+.item-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.item-line .item-row {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-line .edit-button {
+  flex-shrink: 0;
+  padding: 8px 10px;
+  font-size: 12px;
+  background: var(--background);
+  color: var(--primary);
+  border-radius: 10px;
+}
+
+.item-line .edit-button:hover {
+  background: var(--progress);
+}
+
+/* Formularios dentro de una unidad */
+
+.item-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.item-form h3 {
+  margin-bottom: 5px;
+}
+
+.item-form input,
+.item-form select {
+  font-weight: 400;
+  width: 100%;
+}
+
+.item-form .danger-button {
+  margin-top: 5px;
+}
+
+
+/* Tarjetas de agenda */
+
+.agenda-card {
+  background: var(--white);
+  border-radius: 16px;
+  border-top: 3px solid var(--primary);
+  padding: 16px;
+}
+
+.agenda-card h3 {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.agenda-card time {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.agenda-card p {
+  color: #47516f;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.agenda-card .edit-button {
+  padding: 8px 12px;
+  background: var(--background);
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.agenda-card .edit-button:hover {
+  background: var(--progress);
+}
+
+.finals-page > h2 {
+  font-size: 19px;
+  margin-top: 8px;
+}
+
+/* Navegación superior */
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  width: 100%;
+  padding: 6px;
+
+  margin-bottom: 24px;
+
+  background: var(--white);
+  border-radius: 18px;
+
+  box-shadow: 0 3px 12px rgb(25 33 63 / 6%);
+}
+
+.top-nav button {
+  flex: 1;
+
+  background: transparent;
+  color: var(--navy);
+
+  padding: 13px 4px;
+  border-radius: 13px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.top-nav button:hover {
+  background: var(--background);
+}
+
+.top-nav button[aria-current="page"] {
+  background: var(--navy);
+  color: white;
+}
+
+.top-nav button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Información de la carrera */
+
+.career-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+
+.career-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.career-stats strong {
+  color: var(--green);
+  font-size: 15px;
+}
+
+.career-pending {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #667085;
+}
+
+.career-card .edit-button {
+  background: var(--background);
+  padding: 8px 14px;
+}
+
+.career-card .edit-button:hover {
+  background: var(--progress);
 }

@@ -43,4 +43,24 @@ class Subject < ApplicationRecord
 
     (closed * 100.0 / total).round
   end
+
+  def approve
+  career.with_lock do
+    reload
+
+    if approved?
+      true
+    elsif career.approved_count >= career.total_subjects
+      errors.add(
+        :base,
+        "Ya alcanzaste el total de materias de la carrera"
+      )
+
+      false
+    else
+      update(approved: true)
+    end
+  end
+end
+
 end

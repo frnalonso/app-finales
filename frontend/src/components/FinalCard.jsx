@@ -1,6 +1,6 @@
 import ProgressBar from './ProgressBar'
 
-export default function FinalCard({ subject }) {
+export default function FinalCard({ subject, onClick }) {
   const days = subject.days_left
 
   const examDate = subject.exam_at
@@ -16,6 +16,12 @@ export default function FinalCard({ subject }) {
 
   return (
     <article className="final-card">
+        <button
+            type="button"
+            className="card-link"
+            aria-label={`Preparar ${subject.name}`}
+            onClick={onClick}
+        />
       <div
         className="countdown"
         style={{ backgroundColor: subject.color }}

@@ -9,6 +9,10 @@ module Api
       exams = Subject.upcoming
 
       render json: {
+        subjects: Subject.pending
+                         .order(:name)
+                         .as_json(only: [:id, :name]),
+
         consultations: consultations.map do |consultation|
           {
             id: consultation.id,
@@ -16,6 +20,9 @@ module Api
             subject_name: consultation.subject.name,
             color: consultation.subject.color,
             starts_at: consultation.starts_at,
+            starts_at_local: consultation.starts_at
+                                         .in_time_zone
+                                         .strftime("%Y-%m-%dT%H:%M"),
             location: consultation.location
           }
         end,

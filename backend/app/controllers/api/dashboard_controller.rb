@@ -18,6 +18,7 @@ module Api
           id: career.id,
           name: career.name,
           total_subjects: career.total_subjects,
+          approved_before: career.approved_before,
           approved_count: career.approved_count,
           pending_count: career.pending_count,
           progress: career.progress
